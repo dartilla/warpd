@@ -70,7 +70,7 @@ void daemon_loop(const char *config_path)
 			continue;
 		}
 
-		mode_loop(mode, 0, 1);
+		mode_loop(mode, 0, 1, 0);
 	}
 }
 

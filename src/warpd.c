@@ -120,6 +120,7 @@ static void print_usage()
 		"  --grid                      Start warpd in hint grid and exit after the end of the session.\n"
 		"  --screen                    Start warpd in screen selection mode and exit after the end of the session.\n"
 		"  --oneshot                   When paired with one of the mode flags, exit warpd as soon as the mode is complete (i.e don't drop into normal mode). Principally useful for scripting.\n"
+		"  --drag-action <n>           Start warpd if in normal mode than with drag_action<n> activated.\n"
 		"  --move '<x> <y>'            Move the pointer to the specified coordinates.\n"
 		"  --click <button>            Send a mouse click corresponding to the supplied button and exit. May be paired with --move.\n"
 		"  -q, --query                 Consumes a list of hints from stdin and presents a one off hint selection.\n"
@@ -141,6 +142,7 @@ static int click_flag = 0;
 static int x_flag = -1;
 static int y_flag = -1;
 static int record_flag = 0;
+static int drag_action_num = 0;
 static int mode = 0;
 
 /* Platform entry points. */
@@ -159,7 +161,7 @@ int oneshot_main(struct platform *_platform)
 		if (drag_flag)
 			platform->mouse_down(config_get_int("drag_button"));
 
-		ret = mode_loop(mode, oneshot_flag, record_flag);
+		ret = mode_loop(mode, oneshot_flag, record_flag, drag_action_num);
 
 		if (drag_flag)
 			platform->mouse_up(config_get_int("drag_button"));
@@ -230,6 +232,7 @@ int main(int argc, char *argv[])
 		{"record", no_argument, NULL, 266},
 		{"drag", no_argument, NULL, 267},
 		{"screen", no_argument, NULL, 268},
+		{"drag-action", required_argument, NULL, 269},
 		{0}
 	};
 
@@ -291,6 +294,17 @@ int main(int argc, char *argv[])
 				break;
 			case 267:
 				drag_flag = 1;
+				break;
+			case 269:
+				drag_action_num = atoi(optarg);
+				if (drag_action_num < 1 ||
+				    drag_action_num > MAX_DRAG_ACTIONS) {
+					fprintf(stderr,
+						"ERROR: Invalid drag action '%s' (expected 1..%d).\n",
+						optarg, MAX_DRAG_ACTIONS);
+					return -1;
+				}
+				mode = MODE_NORMAL;
 				break;
 			case 260:
 				config_print_options();

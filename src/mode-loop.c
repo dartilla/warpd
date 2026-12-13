@@ -12,7 +12,7 @@ void remove_oneshot_flag()
 	oneshotRemoved = 1;
 }
 
-int mode_loop(int initial_mode, int oneshot, int record_history)
+int mode_loop(int initial_mode, int oneshot, int record_history, int initial_drag_action)
 {
 	int mode = initial_mode;
 	int nearMode = BOTTOM_RIGHT;
@@ -45,6 +45,9 @@ int mode_loop(int initial_mode, int oneshot, int record_history)
 			hintspec_mode();
 			break;
 		case MODE_NORMAL:
+			if (initial_drag_action > 0) {
+				activate_drag_action(&dah, initial_drag_action - 1);
+			}
 			ev = normal_mode(ev, oneshot, &dah);
 
 			if (config_input_match(ev, "history"))

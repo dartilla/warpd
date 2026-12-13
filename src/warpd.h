@@ -185,7 +185,7 @@ uint64_t get_time_us();
 
 extern struct config_entry *config;
 
-int mode_loop(int initial_mode, int oneshot, int record_history);
+int mode_loop(int initial_mode, int oneshot, int record_history, int initial_drag_action);
 void daemon_loop(const char *config_path);
 
 extern struct platform *platform;

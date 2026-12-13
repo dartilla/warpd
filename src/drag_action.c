@@ -89,6 +89,27 @@ void resume_active_drag_action(struct drag_action_holder *dah)
 	}
 }
 
+void activate_drag_action(struct drag_action_holder *dah, int index)
+{
+	if (index < 0 || index >= dah->nr)
+		return;
+
+	struct drag_action *da = &dah->drag_actions[index];
+	uint8_t mod = parse_modifiers(config_get(da->modifiers_cl));
+
+	stop_other_drag_actions(dah, index);
+	da->is_dragging = 1;
+
+	if (config_is_key_exist(da->cursor_color_cl)) {
+		active_drag_cursor_color = config_get(da->cursor_color_cl);
+	} else {
+		active_drag_cursor_color = config_get("drag_action_cursor_color");
+	}
+
+	platform->press_modifier(mod);
+	platform->mouse_down(config_get_int(da->button_cl));
+}
+
 int handle_drag_action(struct input_event *ev, struct drag_action_holder *dah, screen_t *scr)
 {
 	for (int i = 0; i < dah->nr; i++) {

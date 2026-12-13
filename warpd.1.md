@@ -40,6 +40,8 @@ Mode Flags:
 
 	*--drag*: Automatically start a drag operation when paired with --normal.
 
+	*--drag-action <n>*: Start warpd if in normal mode than with the configured drag_action_<n>_ activated (equivalent to pressing its trigger key at startup).
+
 	*--move '<x> <y>'*: Move the pointer to the specified coordinates and exit.
 
 	*--click <button>*: Send a mouse click corresponding to the supplied button and exit. May be paired with --move or --oneshot (in which case the click will occur at the end of the selection).
