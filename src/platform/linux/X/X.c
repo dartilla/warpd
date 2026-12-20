@@ -158,6 +158,9 @@ Window create_window(const char *color)
 
 	disable_compton_shadow(dpy, win);
 
+	XShapeCombineRectangles(dpy, win, ShapeInput, 0, 0, NULL, 0,
+				ShapeSet, Unsorted);
+
 	hint = XAllocClassHint();
 	hint->res_name = "warpd";
 	hint->res_class = "warpd";
